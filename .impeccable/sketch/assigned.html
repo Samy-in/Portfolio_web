@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Departure Board</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:900px;background:#0E1512;color:#F2EFE6;font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden;
+background-image:radial-gradient(ellipse 900px 500px at 70% -10%,rgba(255,176,31,.16),transparent 70%)}
+.cond{transform:scaleX(.84);transform-origin:left;text-transform:uppercase;letter-spacing:.02em}
+.board{position:absolute;inset:0;padding:26px 44px;display:flex;flex-direction:column}
+.railtop{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #FFB01F;padding-bottom:14px}
+.nm{font-size:92px;font-weight:800;line-height:.86;color:#F2EFE6}
+.nm b{color:#FFB01F}
+.sub{font-size:19px;color:#8DA096;letter-spacing:.22em;margin-top:14px}
+.clock{text-align:right;font-variant-numeric:tabular-nums}
+.clock .t{font-size:64px;font-weight:700;color:#FFB01F;line-height:.9;letter-spacing:-.02em}
+.clock .p{font-size:17px;color:#8DA096;letter-spacing:.2em;margin-top:8px}
+.hdr{display:grid;grid-template-columns:118px 1fr 190px 150px 170px;gap:18px;font-size:16px;color:#6E8278;letter-spacing:.24em;padding:20px 10px 12px;border-bottom:1px solid #243029}
+.row{display:grid;grid-template-columns:118px 1fr 190px 150px 170px;gap:18px;align-items:center;padding:19px 10px;border-bottom:1px solid #1C2721;position:relative}
+.row.live{background:linear-gradient(90deg,rgba(255,176,31,.13),transparent 55%)}
+.row.live:before{content:"";position:absolute;left:-44px;top:0;bottom:0;width:6px;background:#FFB01F}
+.yr{font-size:30px;font-weight:700;color:#FFB01F;font-variant-numeric:tabular-nums}
+.dest{font-size:40px;font-weight:700;line-height:1}
+.dest span{display:block;font-size:17px;color:#7E9188;font-weight:400;margin-top:7px;letter-spacing:.04em;text-transform:none;transform:none}
+.flap{display:inline-flex;gap:3px}
+.flap i{background:#1A211D;border-top:1px solid #2C3A33;border-bottom:1px solid #080C0A;color:#F2EFE6;font-style:normal;font-size:30px;font-weight:700;width:27px;height:40px;display:grid;place-items:center;box-shadow:inset 0 -1px 0 #000}
+.trk{font-size:30px;font-weight:700;color:#F2EFE6;font-variant-numeric:tabular-nums}
+.st{font-size:17px;letter-spacing:.2em;color:#9EB3A8}
+.st.on{color:#D93A1E}
+.metric{font-size:34px;font-weight:700;color:#FFB01F;font-variant-numeric:tabular-nums;text-align:right}
+.metric span{display:block;font-size:14px;color:#6E8278;letter-spacing:.18em;font-weight:400;margin-top:5px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px solid #FFB01F;padding-top:16px;font-size:16px;letter-spacing:.2em;color:#8DA096}
+.cta{background:#FFB01F;color:#0E1512;padding:15px 30px;font-size:19px;font-weight:800;letter-spacing:.18em}
+</style></head><body><div class="board">
+<div class="railtop"><div><div class="nm cond">SAMYAK<br><b>DANDGE</b></div><div class="sub cond">Software Development Engineer &middot; Mumbai</div></div>
+<div class="clock"><div class="t">14:52:07</div><div class="p cond">Platform 1440 &middot; Track 00</div></div></div>
+<div class="hdr cond"><div>Year</div><div>Destination</div><div>Stack</div><div>Track</div><div>Result</div></div>
+<div class="row live"><div class="yr">2026</div><div class="dest cond">Periscope Technologies<span>Healthcare platform backend, apps and IoT devices</span></div><div class="flap"><i>F</i><i>A</i><i>S</i><i>T</i><i>A</i><i>P</i><i>I</i></div><div class="trk">01</div><div class="metric">&minus;35%<span class="cond">API Latency</span></div></div>
+<div class="row"><div class="yr">2025</div><div class="dest cond">Weltrix AI<span>DevOps observability and anomaly detection</span></div><div class="flap"><i>R</i><i>E</i><i>A</i><i>C</i><i>T</i><i>1</i><i>9</i></div><div class="trk">02</div><div class="metric">2s<span class="cond">Resolution</span></div></div>
+<div class="row"><div class="yr">2025</div><div class="dest cond">Negotiara AI<span>Multi-agent LLM freight negotiation</span></div><div class="flap"><i>L</i><i>A</i><i>N</i><i>G</i><i>G</i><i>R</i><i>A</i><i>P</i><i>H</i></div><div class="trk">03</div><div class="metric">4<span class="cond">Agents</span></div></div>
+<div class="row"><div class="yr">2025</div><div class="dest cond">Quantum Mineral Anomaly<span>Hybrid quantum&ndash;classical detection pipeline</span></div><div class="flap"><i>P</i><i>E</i><i>N</i><i>N</i><i>Y</i><i>L</i><i>A</i><i>N</i><i>E</i></div><div class="trk">04</div><div class="metric">6<span class="cond">Qubits</span></div></div>
+<div class="foot"><div class="cond">Now boarding &middot; open to 2027 new-grad roles</div><div class="cta cond">Get in touch</div></div>
+</div></body></html>

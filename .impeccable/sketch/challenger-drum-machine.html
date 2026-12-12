@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Step Row</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1440px;height:900px;background:#22231F;color:#F3F0E6;font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden;padding:46px 52px;display:flex;flex-direction:column;gap:34px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #3A3B35;padding-bottom:26px}
+h1{font-size:76px;text-transform:uppercase;letter-spacing:.01em;line-height:.9;transform:scaleX(.9);transform-origin:left}
+.sil{font-size:15px;letter-spacing:.3em;color:#9A9C90;margin-top:14px;text-transform:uppercase}
+.readout{background:#120F0E;border:2px solid #3A3B35;padding:18px 28px;text-align:right}
+.readout em{font-style:normal;display:block;font-family:"Courier New",monospace;font-size:52px;color:#FF3B20;letter-spacing:.06em}
+.readout s{text-decoration:none;font-size:13px;letter-spacing:.28em;color:#7E8075}
+.lane{display:flex;align-items:center;gap:26px}
+.lane .lbl{width:230px;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:#C9CBBF}
+.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:9px;flex:1}
+.k{height:62px;border-radius:4px;background:#34352E;box-shadow:inset 0 -4px 0 rgba(0,0,0,.45)}
+.k.r{background:#D8321F}.k.o{background:#E8761C}.k.y{background:#EFC319}.k.w{background:#F3F0E6}
+.k.dim{opacity:.34}
+.chase{display:grid;grid-template-columns:repeat(16,1fr);gap:9px;margin-left:256px}
+.led{height:11px;border-radius:50%;background:#3A1510}
+.led.on{background:#FF3B20;box-shadow:0 0 16px #FF3B20}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.bank{display:flex;gap:14px}
+.bank div{border:2px solid #3A3B35;padding:13px 22px;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#9A9C90}
+.bank div.sel{background:#F3F0E6;color:#22231F;border-color:#F3F0E6}
+.run{background:#D8321F;padding:17px 36px;font-size:19px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+</style></head><body>
+<div class="top"><div><h1>Samyak Dandge</h1><div class="sil">Backend &middot; ML systems &middot; Mumbai</div></div>
+<div class="readout"><em>120.0</em><s>Pattern 04 / Bank A</s></div></div>
+<div class="chase"><div class="led on"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div><div class="led"></div></div>
+<div class="lane"><div class="lbl">Periscope</div><div class="steps"><div class="k r"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k r"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k r"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k r"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div></div></div>
+<div class="lane"><div class="lbl">Weltrix AI</div><div class="steps"><div class="k dim"></div><div class="k dim"></div><div class="k o"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k o"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k o"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k o"></div><div class="k dim"></div></div></div>
+<div class="lane"><div class="lbl">Negotiara AI</div><div class="steps"><div class="k dim"></div><div class="k y"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k y"></div><div class="k dim"></div><div class="k y"></div><div class="k dim"></div><div class="k y"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k y"></div><div class="k dim"></div><div class="k dim"></div></div></div>
+<div class="lane"><div class="lbl">Quantum QAE</div><div class="steps"><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k w"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k w"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k dim"></div><div class="k w"></div><div class="k dim"></div></div></div>
+<div class="foot"><div class="bank"><div class="sel">Bank A &middot; Work</div><div>Bank B &middot; Skills</div><div>Bank C &middot; Contact</div></div><div class="run">Run pattern</div></div>
+</body></html>

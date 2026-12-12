@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# rendered video output (too large for git; regenerate with `npm run render`)
+hyperframes/**/renders/
+hyperframes/**/out/

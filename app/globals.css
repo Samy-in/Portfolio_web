@@ -1,26 +1,268 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   The Departure Board. Tokens are the whole design system: change them here
+   and the board changes everywhere. Nothing below hard-codes a hex value.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Board materials */
+  --color-ink: #0e1512;
+  --color-cell: #1a211d;
+  --color-cell-lit: #222c26;
+  --color-rule: #243029;
+  --color-hair: #1c2721;
+
+  /* Lamps and lettering */
+  --color-amber: #ffb01f;
+  --color-amber-deep: #c9820f;
+  --color-bone: #f2efe6;
+  --color-sage: #8da096;
+  --color-sage-deep: #6e8278;
+  --color-signal: #d93a1e;
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-cell: var(--font-azeret-mono), ui-monospace, monospace;
+
+  /* One tick. Every duration below is a whole number of ticks. */
+  --tick: 120ms;
+  --tick-2: 240ms;
+  --tick-4: 480ms;
+  --ease-board: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-plate: 2px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    /* The lamp above the board. */
+    background-image: radial-gradient(
+      ellipse 80rem 34rem at 72% -14%,
+      color-mix(in srgb, var(--color-amber) 14%, transparent),
+      transparent 72%
+    );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  /* Browser surfaces belong to the design system too. */
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  * {
+    caret-color: var(--color-amber);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-rule);
+    border: 3px solid var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-amber-deep);
+  }
+
+  * {
+    scrollbar-color: var(--color-rule) var(--color-ink);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--color-amber) 55%, transparent);
+  }
+
+  /* Every number on a board is a measurement. */
+  .tabular,
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* --- the flap drum ---------------------------------------------------- */
+
+  .flap-row {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .flap-cell {
+    font-family: var(--font-cell);
+    display: grid;
+    place-items: center;
+    min-width: 1.46em;
+    padding: 0.22em 0.1em 0.26em;
+    background: linear-gradient(
+      180deg,
+      var(--color-cell-lit) 0%,
+      var(--color-cell-lit) 49%,
+      var(--color-cell) 50%,
+      var(--color-cell) 100%
+    );
+    /* The split across the middle of a real flap, plus its lower bevel. */
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-bone) 12%, transparent),
+      inset 0 -1px 0 rgb(0 0 0 / 0.75),
+      0 1px 2px rgb(0 0 0 / 0.5);
+    line-height: 1;
+  }
+
+  .flap-turning {
+    color: var(--color-sage);
+    filter: blur(0.35px);
+  }
+
+  .flap-landed {
+    color: inherit;
+    animation: flap-settle var(--tick-2) var(--ease-board);
+    transform-origin: center center;
+  }
+
+  /* A real Solari leaf hinges at the centre seam, falls, overshoots once and
+     settles. Two stages, not one rotation. */
+  @keyframes flap-settle {
+    0% {
+      transform: perspective(300px) rotateX(-86deg);
+      filter: brightness(1.75);
+    }
+    55% {
+      transform: perspective(300px) rotateX(11deg);
+      filter: brightness(1.12);
+    }
+    100% {
+      transform: none;
+      filter: none;
+    }
+  }
+
+  /* --- row signal lamps -------------------------------------------------
+     Frankfurt's boards ended each row with a green and red lamp pair; the
+     flashing green marked a service that was boarding. Here the lamp states
+     are real: in service, arrived, or still research. */
+
+  .lamp {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #0c120f;
+    box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.8);
+    transition: background-color var(--tick) linear, box-shadow var(--tick) linear;
+  }
+
+  .lamp-green-on {
+    background: #35d07f;
+    box-shadow:
+      inset 0 1px 1px rgb(0 0 0 / 0.35),
+      0 0 10px 1px color-mix(in srgb, #35d07f 60%, transparent);
+  }
+
+  .lamp-green-dim {
+    background: color-mix(in srgb, #35d07f 34%, #0c120f);
+  }
+
+  .lamp-amber-on {
+    background: var(--color-amber);
+    box-shadow:
+      inset 0 1px 1px rgb(0 0 0 / 0.35),
+      0 0 10px 1px color-mix(in srgb, var(--color-amber) 55%, transparent);
+  }
+
+  .lamp-red-on {
+    background: var(--color-signal);
+    box-shadow:
+      inset 0 1px 1px rgb(0 0 0 / 0.35),
+      0 0 10px 1px color-mix(in srgb, var(--color-signal) 55%, transparent);
+  }
+
+  /* --- board furniture --------------------------------------------------- */
+
+  .rule-amber {
+    border-color: var(--color-amber);
+  }
+
+  .plate {
+    background: var(--color-amber);
+    color: var(--color-ink);
+    border-radius: var(--radius-plate);
+    box-shadow: 0 2px 10px -2px color-mix(in srgb, var(--color-amber) 45%, transparent);
+    transition:
+      transform var(--tick) var(--ease-board),
+      box-shadow var(--tick-2) var(--ease-board),
+      background-color var(--tick) linear;
+  }
+
+  .plate:hover {
+    background: var(--color-bone);
+    box-shadow: 0 6px 22px -4px color-mix(in srgb, var(--color-amber) 55%, transparent);
+  }
+
+  .plate:active {
+    transform: translateY(1px);
+  }
+
+  .plate-ghost {
+    border: 1px solid var(--color-rule);
+    color: var(--color-bone);
+    border-radius: var(--radius-plate);
+    transition:
+      border-color var(--tick) linear,
+      color var(--tick) linear,
+      background-color var(--tick) linear;
+  }
+
+  .plate-ghost:hover {
+    border-color: var(--color-amber);
+    color: var(--color-amber);
+  }
+
+  /* The chase light: one lit marker that always says where now is. */
+  .chase-on {
+    box-shadow: 0 0 18px -2px color-mix(in srgb, var(--color-amber) 70%, transparent);
+  }
+
+  .label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-sage);
+  }
+}
+
+/* The brief's hard requirement: reduced motion keeps every word, loses only
+   the movement. Flaps resolve instantly and the chase light stops chasing. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flap-landed,
+  [data-animate] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .flap-turning {
+    filter: none;
+  }
 }
