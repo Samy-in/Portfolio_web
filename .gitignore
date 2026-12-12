@@ -40,6 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# rendered video output (too large for git; regenerate with `npm run render`)
-hyperframes/**/renders/
-hyperframes/**/out/
+# local video experiments, not part of the portfolio
+/hyperframes/
