@@ -76,7 +76,7 @@ export function Approach() {
             How I work
           </p>
 
-          <div className="mt-(--space-block) grid gap-(--space-block) lg:grid-cols-[7fr_5fr]">
+          <div className="mt-(--space-block) grid gap-(--space-block) lg:grid-cols-[1fr_1fr] lg:items-center">
             {/* Step list. When pinned, the inactive steps recede rather than
                 disappear, so the reader keeps the whole shape in view. */}
             <ol className="flex flex-col gap-(--space-tight)">

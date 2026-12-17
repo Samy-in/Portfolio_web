@@ -292,19 +292,19 @@ export function DeviceShowcase({
         </Chip>
 
         <Chip className="top-[58%] left-[2%]" delay={120}>
-          <span className="u-mono text-[11px] tracking-[0.12em]">
+          <span className="u-mono text-[9px] tracking-[0.12em]">
             {project.stack[0]}
           </span>
         </Chip>
 
-        <Chip className="top-[36%] right-[7%]" delay={240}>
-          <span className="u-mono text-[11px] tracking-[0.12em]">
+        <Chip className="top-[34%] right-[12%]" delay={240}>
+          <span className="u-mono text-[9px] tracking-[0.12em]">
             {project.year}
           </span>
         </Chip>
 
-        <Chip className="top-[68%] right-[11%]" delay={360}>
-          <span className="u-mono text-[11px] tracking-[0.12em]">
+        <Chip className="top-[66%] right-[16%]" delay={360}>
+          <span className="u-mono text-[9px] tracking-[0.12em]">
             {project.status}
           </span>
         </Chip>
@@ -395,9 +395,9 @@ function Chip({
   return (
     <div
       aria-hidden
-      className={`absolute hidden rounded-xl border border-white/10 bg-black/55 px-3.5 py-2.5 text-bone backdrop-blur-md md:block ${className}`}
+      className={`absolute hidden rounded-2xl border border-white/15 bg-white/[0.07] px-3 py-2 text-bone backdrop-blur-xl md:block ${className}`}
       style={{
-        boxShadow: "0 18px 40px rgba(0,0,0,0.55)",
+        boxShadow: "0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08)",
         transform: "perspective(900px) rotateY(-14deg) rotateX(4deg)",
         animation: `chip-in 620ms ${delay}ms cubic-bezier(0.22,1,0.36,1) both`,
       }}

@@ -12,8 +12,10 @@ const sections = [
 ];
 
 /**
- * Fixed nav. Transparent over the hero, then a tinted blur once the page has
- * moved, so the headline is never competing with a bar.
+ * Floating pill bar. The reference never uses a full-bleed bar: its controls
+ * sit in small rounded capsules clear of the edges, so the artwork runs
+ * behind them unbroken. Transparent over the hero, then a tinted blur once
+ * the page has moved, so the headline is never competing with a bar.
  */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -56,18 +58,16 @@ export function Nav() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-(--dur-base) ease-(--ease-standard) ${
-        !scrolled
-          ? "bg-transparent"
-          : onLight
-            ? "bg-paper/85 backdrop-blur-md"
-            : "bg-ink/80 backdrop-blur-md"
-      }`}
-    >
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-(--gutter) pt-3 sm:pt-4">
       <nav
         aria-label="Primary"
-        className="u-shell flex h-16 items-center justify-between gap-4"
+        className={`pointer-events-auto mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-4 rounded-(--radius-pill) border px-4 transition-[background-color,border-color,box-shadow] duration-(--dur-base) ease-(--ease-standard) sm:px-5 ${
+          !scrolled
+            ? "border-transparent bg-transparent"
+            : onLight
+              ? "border-black/10 bg-paper/75 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl"
+              : "border-white/10 bg-ink/65 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+        }`}
       >
         <Link
           href="/"
@@ -113,9 +113,9 @@ export function Nav() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-rule-dark bg-ink/95 backdrop-blur-md md:hidden"
+        className="pointer-events-auto mx-auto mt-2 max-w-[90rem] overflow-hidden rounded-3xl border border-white/10 bg-ink/90 backdrop-blur-xl md:hidden"
       >
-        <ul className="u-shell flex flex-col py-2">
+        <ul className="flex flex-col px-5 py-2">
           {sections.map((s) => (
             <li key={s.href}>
               <Link

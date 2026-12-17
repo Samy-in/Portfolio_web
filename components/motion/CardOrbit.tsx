@@ -59,7 +59,7 @@ const PERIOD = 40;
  * reference's 12-20 degrees, so part of the descent comes from rotateX
  * instead.
  */
-const TILT = "rotateZ(16deg) rotateX(14deg)";
+const TILT = "rotateZ(5deg) rotateX(9deg)";
 
 /**
  * Each project sits on the ring twice, half a turn apart. Hiding backfaces
@@ -74,14 +74,14 @@ const COPIES = 2;
 /* Biased downward. The spread is the same, but centred below the ring's
    own axis so no slot parks at head height; the reference's panels sit at
    shoulder and chest level throughout. */
-const LIFT = [-10, 70, 20, 105, 35, 85, 0, 50, 95, 15];
+const LIFT = [-6, 40, 12, 58, 20, 48, 0, 28, 54, 8];
 
 /**
  * Per-slot roll. The reference's panels are not all canted the same way --
  * a ring with one uniform tilt reads as a machine part rather than a drift
  * of loose projections.
  */
-const TWIST = [-7, 4, -3, 8, -5, 2, 6, -8, 3, -2];
+const TWIST = [-3, 2, -1, 3, -2, 1, 2, -3, 1, -1];
 
 const DOTS = {
   backgroundImage:
@@ -186,7 +186,7 @@ export function CardOrbit({ className }: { className?: string }) {
     <div
       aria-hidden="true"
       className={`${className ?? ""} pointer-events-none hidden md:block`}
-      style={{ perspective: "1500px" }}
+      style={{ perspective: "2200px" }}
     >
       {/* Entrance fade only. */}
       <div
@@ -211,7 +211,7 @@ export function CardOrbit({ className }: { className?: string }) {
               <article
                 key={`${project.slug}-${i}`}
                 data-panel
-                className="absolute left-1/2 top-1/2 w-[13.5rem] overflow-hidden rounded-(--radius-card) bg-ink/45 p-4"
+                className="absolute left-1/2 top-1/2 w-[10.5rem] overflow-hidden rounded-(--radius-card) border border-white/10 bg-ink/55 p-3.5 backdrop-blur-sm"
                 style={{
                   ...DOTS,
                   /* Without this the far half of the ring shows its reverse
