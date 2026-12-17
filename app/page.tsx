@@ -1,21 +1,26 @@
-import { BoardRail } from "@/components/board/BoardRail";
-import { Departures } from "@/components/sections/Departures";
-import { Notices } from "@/components/sections/Notices";
-import { RollingStock } from "@/components/sections/RollingStock";
-import { EndOfLine } from "@/components/sections/EndOfLine";
+import { Hero } from "@/components/sections/Hero";
+import { Approach } from "@/components/sections/Approach";
+import { Work } from "@/components/sections/Work";
+import { Proof } from "@/components/sections/Proof";
+import { Faq } from "@/components/sections/Faq";
+import { Contact } from "@/components/sections/Contact";
+import { ActBreak } from "@/components/motion/ActBreak";
 
 /**
- * One board. Sections are board regions, added or reordered here; none of them
- * hold content, and none of them own a clock.
+ * The page is only an order of acts. Sections hold no content and no state.
+ * Dark -> light -> dark, with the light act carrying the scannable facts.
  */
 export default function Page() {
   return (
-    <main className="w-full pb-4">
-      <BoardRail />
-      <Departures />
-      <Notices />
-      <RollingStock />
-      <EndOfLine />
-    </main>
+    <>
+      <Hero />
+      <Approach />
+      <ActBreak>
+        <Work />
+      </ActBreak>
+      <Proof />
+      <Faq />
+      <Contact />
+    </>
   );
 }

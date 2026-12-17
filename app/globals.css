@@ -1,268 +1,280 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   The Departure Board. Tokens are the whole design system: change them here
-   and the board changes everywhere. Nothing below hard-codes a hex value.
+   Design tokens. Every colour, size, space and curve on the site is declared
+   here once. Components never hard-code a hex, a px size or a bezier.
+
+   The palette is sampled from the hero portrait: warm near-black shadow,
+   amber key light, no second hue. Colour enters the page through photography
+   and the amber accent only.
 --------------------------------------------------------------------------- */
 
 @theme {
-  /* Board materials */
-  --color-ink: #0e1512;
-  --color-cell: #1a211d;
-  --color-cell-lit: #222c26;
-  --color-rule: #243029;
-  --color-hair: #1c2721;
+  /* --- Surfaces -------------------------------------------------------- */
+  /* Warm near-black, sampled from the portrait's deepest shadow. */
+  --color-ink: #0c0806;
+  --color-ink-raised: #15100b;
+  --color-ink-sunk: #070504;
+  /* Warm off-white for the light act. */
+  --color-paper: #faf7f2;
+  --color-paper-raised: #f2ece2;
 
-  /* Lamps and lettering */
-  --color-amber: #ffb01f;
-  --color-amber-deep: #c9820f;
-  --color-bone: #f2efe6;
-  --color-sage: #8da096;
-  --color-sage-deep: #6e8278;
-  --color-signal: #d93a1e;
+  /* --- Ink ------------------------------------------------------------- */
+  --color-bone: #f3efe8;
+  --color-bone-muted: #a69c8d;
+  /* 5.21:1 on --color-ink. #6b6358 measured 3.37:1 and failed AA. */
+  --color-bone-faint: #8a8176;
+  --color-soot: #0f0b08;
+  --color-soot-muted: #6b6055;
+  --color-soot-faint: #a0988c;
 
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
-  --font-cell: var(--font-azeret-mono), ui-monospace, monospace;
+  /* --- Accent. One hue, from the key light. ---------------------------- */
+  --color-ember: #edbe6e;
+  --color-ember-bright: #ffe494;
+  --color-ember-deep: #a8793a;
 
-  /* One tick. Every duration below is a whole number of ticks. */
-  --tick: 120ms;
-  --tick-2: 240ms;
-  --tick-4: 480ms;
-  --ease-board: cubic-bezier(0.16, 1, 0.3, 1);
+  /* --- Lines ----------------------------------------------------------- */
+  --color-rule-dark: #241c14;
+  --color-rule-light: #e2dad0;
 
-  --radius-plate: 2px;
+  /* --- Type ------------------------------------------------------------ */
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-azeret-mono), ui-monospace, monospace;
+
+  /* Fluid scale. Min is the 360px value, max the 1440px value.
+     The two largest sizes also answer to viewport *height*: a 1440x720
+     laptop is as wide as a desktop and half as tall, and width-only clamps
+     push the hero's closing lines off the bottom of the screen there. */
+  --text-display: clamp(3.25rem, min(1.6rem + 7.3vw, 13.5vh), 8.5rem);
+  --text-h1: clamp(2.5rem, min(1.5rem + 4.4vw, 8.5vh), 5.5rem);
+  --text-h2: clamp(2rem, 1.4rem + 2.7vw, 3.75rem);
+  --text-h3: clamp(1.375rem, 1.1rem + 1.2vw, 2.25rem);
+  --text-h4: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  --text-lead: clamp(1rem, 0.94rem + 0.27vw, 1.1875rem);
+  --text-body: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+  --text-caption: clamp(0.8125rem, 0.8rem + 0.06vw, 0.875rem);
+  --text-micro: 0.6875rem;
+
+  /* --- Space. Fluid, so nothing snaps between breakpoints. ------------- */
+  --space-act: clamp(6rem, 4rem + 8.9vw, 11rem);
+  --space-section: clamp(4rem, 2.9rem + 4.9vw, 7rem);
+  --space-block: clamp(2.5rem, 2rem + 2.2vw, 4rem);
+  --space-tight: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+
+  /* --- Shape ----------------------------------------------------------- */
+  --radius-pill: 100px;
+  --radius-act: clamp(1rem, 0.7rem + 1.3vw, 1.75rem);
+  --radius-card: 0.875rem;
+
+  /* --- Motion. Named curves, used by name, never inlined. -------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-standard: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 720ms;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    color-scheme: dark;
-  }
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
 
-  body {
-    background-color: var(--color-ink);
-    color: var(--color-bone);
-    font-family: var(--font-display);
-    /* The lamp above the board. */
-    background-image: radial-gradient(
-      ellipse 80rem 34rem at 72% -14%,
-      color-mix(in srgb, var(--color-amber) 14%, transparent),
-      transparent 72%
-    );
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-  }
-
-  /* Browser surfaces belong to the design system too. */
-  ::selection {
-    background: var(--color-amber);
-    color: var(--color-ink);
-  }
-
-  * {
-    caret-color: var(--color-amber);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-amber);
-    outline-offset: 3px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-ink);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-rule);
-    border: 3px solid var(--color-ink);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-amber-deep);
-  }
-
-  * {
-    scrollbar-color: var(--color-rule) var(--color-ink);
-  }
-
-  a {
-    text-underline-offset: 0.22em;
-    text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in srgb, var(--color-amber) 55%, transparent);
-  }
-
-  /* Every number on a board is a measurement. */
-  .tabular,
-  time,
-  [data-numeric] {
-    font-variant-numeric: tabular-nums lining-nums;
-  }
+:root {
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 3.5rem);
+  --measure: 42rem;
+  color-scheme: dark;
 }
 
-@layer components {
-  /* --- the flap drum ---------------------------------------------------- */
+html {
+  /* Lenis drives scrolling; this is the no-JS and reduced-motion fallback. */
+  scroll-behavior: smooth;
+}
 
-  .flap-row {
-    display: inline-flex;
-    gap: 2px;
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Display type: one weight, tight leading, slight negative tracking. The
+   size jump does the work, so nothing here goes above 500. */
+.u-display {
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.u-heading {
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.u-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.u-measure {
+  max-width: var(--measure);
+}
+
+/* Page gutter + max width. One container, used everywhere. */
+.u-shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Light act. Flips the token meanings rather than restating components. */
+.u-light {
+  background: var(--color-paper);
+  color: var(--color-soot);
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Focus. Visible on both acts, never removed.
+--------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.u-light :focus-visible {
+  outline-color: var(--color-ember-deep);
+}
+
+/* ---------------------------------------------------------------------------
+   Reveal primitive. Elements start hidden and are released by an
+   IntersectionObserver adding [data-shown]. Under reduced motion, and when
+   JS never runs, they are simply visible.
+--------------------------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-expo),
+    transform var(--dur-slow) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Marquee
+--------------------------------------------------------------------------- */
+
+@keyframes u-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
   }
-
-  .flap-cell {
-    font-family: var(--font-cell);
-    display: grid;
-    place-items: center;
-    min-width: 1.46em;
-    padding: 0.22em 0.1em 0.26em;
-    background: linear-gradient(
-      180deg,
-      var(--color-cell-lit) 0%,
-      var(--color-cell-lit) 49%,
-      var(--color-cell) 50%,
-      var(--color-cell) 100%
-    );
-    /* The split across the middle of a real flap, plus its lower bevel. */
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-bone) 12%, transparent),
-      inset 0 -1px 0 rgb(0 0 0 / 0.75),
-      0 1px 2px rgb(0 0 0 / 0.5);
-    line-height: 1;
-  }
-
-  .flap-turning {
-    color: var(--color-sage);
-    filter: blur(0.35px);
-  }
-
-  .flap-landed {
-    color: inherit;
-    animation: flap-settle var(--tick-2) var(--ease-board);
-    transform-origin: center center;
-  }
-
-  /* A real Solari leaf hinges at the centre seam, falls, overshoots once and
-     settles. Two stages, not one rotation. */
-  @keyframes flap-settle {
-    0% {
-      transform: perspective(300px) rotateX(-86deg);
-      filter: brightness(1.75);
-    }
-    55% {
-      transform: perspective(300px) rotateX(11deg);
-      filter: brightness(1.12);
-    }
-    100% {
-      transform: none;
-      filter: none;
-    }
-  }
-
-  /* --- row signal lamps -------------------------------------------------
-     Frankfurt's boards ended each row with a green and red lamp pair; the
-     flashing green marked a service that was boarding. Here the lamp states
-     are real: in service, arrived, or still research. */
-
-  .lamp {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #0c120f;
-    box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.8);
-    transition: background-color var(--tick) linear, box-shadow var(--tick) linear;
-  }
-
-  .lamp-green-on {
-    background: #35d07f;
-    box-shadow:
-      inset 0 1px 1px rgb(0 0 0 / 0.35),
-      0 0 10px 1px color-mix(in srgb, #35d07f 60%, transparent);
-  }
-
-  .lamp-green-dim {
-    background: color-mix(in srgb, #35d07f 34%, #0c120f);
-  }
-
-  .lamp-amber-on {
-    background: var(--color-amber);
-    box-shadow:
-      inset 0 1px 1px rgb(0 0 0 / 0.35),
-      0 0 10px 1px color-mix(in srgb, var(--color-amber) 55%, transparent);
-  }
-
-  .lamp-red-on {
-    background: var(--color-signal);
-    box-shadow:
-      inset 0 1px 1px rgb(0 0 0 / 0.35),
-      0 0 10px 1px color-mix(in srgb, var(--color-signal) 55%, transparent);
-  }
-
-  /* --- board furniture --------------------------------------------------- */
-
-  .rule-amber {
-    border-color: var(--color-amber);
-  }
-
-  .plate {
-    background: var(--color-amber);
-    color: var(--color-ink);
-    border-radius: var(--radius-plate);
-    box-shadow: 0 2px 10px -2px color-mix(in srgb, var(--color-amber) 45%, transparent);
-    transition:
-      transform var(--tick) var(--ease-board),
-      box-shadow var(--tick-2) var(--ease-board),
-      background-color var(--tick) linear;
-  }
-
-  .plate:hover {
-    background: var(--color-bone);
-    box-shadow: 0 6px 22px -4px color-mix(in srgb, var(--color-amber) 55%, transparent);
-  }
-
-  .plate:active {
-    transform: translateY(1px);
-  }
-
-  .plate-ghost {
-    border: 1px solid var(--color-rule);
-    color: var(--color-bone);
-    border-radius: var(--radius-plate);
-    transition:
-      border-color var(--tick) linear,
-      color var(--tick) linear,
-      background-color var(--tick) linear;
-  }
-
-  .plate-ghost:hover {
-    border-color: var(--color-amber);
-    color: var(--color-amber);
-  }
-
-  /* The chase light: one lit marker that always says where now is. */
-  .chase-on {
-    box-shadow: 0 0 18px -2px color-mix(in srgb, var(--color-amber) 70%, transparent);
-  }
-
-  .label {
-    font-size: 0.8125rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--color-sage);
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-/* The brief's hard requirement: reduced motion keeps every word, loses only
-   the movement. Flaps resolve instantly and the chase light stops chasing. */
+.u-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: u-marquee var(--marquee-dur, 48s) linear infinite;
+}
+
+.u-marquee:hover .u-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion. Everything animated becomes static and legible.
+--------------------------------------------------------------------------- */
+
+/*
+ * The hero plate is the plain <img> the shader draws over. Server-rendered
+ * markup paints well before hydration, so without this the visitor sees the
+ * finished photograph, then watches it reset into dots a few hundred
+ * milliseconds later -- which reads as the page hanging and starting again.
+ *
+ * A CSS animation runs from first paint, with no JavaScript, so the plate is
+ * held back until the dissolve has resolved. If WebGL never starts, the
+ * photograph still arrives on its own at the end of the animation.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  [data-hero-plate] {
+    animation: hero-plate 2.6s var(--ease-out-expo) both;
+  }
+}
+
+@keyframes hero-plate {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .flap-landed,
-  [data-animate] {
-    animation: none !important;
-    transition: none !important;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  .flap-turning {
-    filter: none;
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .u-marquee-track {
+    animation: none;
+    transform: none;
+  }
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-soot);
+}
+
+/* Chips lifted out of the device screen: they arrive from behind the glass,
+   so they rise and settle rather than fading in place. */
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-14deg) rotateX(4deg) translate3d(14px, 18px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(-14deg) rotateX(4deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes chip-in {
+    from { opacity: 1; }
+    to { opacity: 1; }
   }
 }
