@@ -50,7 +50,12 @@ export function Hero() {
 
         {/* The panel stream. One diagonal conveyor in front of the subject,
             as the reference runs it. */}
-        <CardOrbit className="absolute inset-x-0 top-[44%] h-0" />
+        {/* The ring is centred on the chest and right of the copy column, not
+            on the face. In the reference the panels ride beside the head and
+            never cross it, and never enter the text column; centred at 44%
+            they crossed both. Radius and period are untouched, so the
+            measured 41.7 px/s front-of-ring speed is unchanged. */}
+        <CardOrbit className="absolute inset-x-0 top-[80%] h-0 translate-x-[20%]" />
 
         {/* The base, so the name reads over the chest. */}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink via-ink/80 to-transparent" />

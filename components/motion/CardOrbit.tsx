@@ -39,11 +39,16 @@ import { projects } from "@/content/portfolio";
  * reference measures ~41px/s there, so 340px of radius needs about 42s per
  * turn. Slower than it looks in a still: the drift is gentle.
  */
-const RADIUS = 340;
-/* 60, not 42. The 42 assumed a 340px radius; measured in a real browser at
-   1440px the front-most panel travelled 58.3 px/s against the reference's
-   ~41 px/s, so the ring was turning about 42% fast. */
-const PERIOD = 60;
+const RADIUS = 250;
+/* Front-of-ring speed is RADIUS/PERIOD, so the two move together. The
+   reference's front panel travels ~41 px/s at 1440px. 340/60 gave a
+   measured 41.7. With the ring moved right and down its panels sit further
+   from the perspective origin and magnify less, so 250 needed 40, not the
+   44 the ratio alone predicts: this was measured, not computed. A smaller
+   ring was needed
+   to get the panel band off the portrait's face without pushing half of it
+   past the right edge. Change one of these and the speed changes. */
+const PERIOD = 40;
 
 /**
  * The ring's tilt. rotateZ turns the horizontal sweep into the reference's
@@ -66,7 +71,10 @@ const TILT = "rotateZ(16deg) rotateX(14deg)";
 const COPIES = 2;
 
 /** Per-slot height offset, so the ring is not a flat band of equal cards. */
-const LIFT = [-80, 40, -30, 95, -10, 60, -55, 15, 80, -40];
+/* Biased downward. The spread is the same, but centred below the ring's
+   own axis so no slot parks at head height; the reference's panels sit at
+   shoulder and chest level throughout. */
+const LIFT = [-10, 70, 20, 105, 35, 85, 0, 50, 95, 15];
 
 /**
  * Per-slot roll. The reference's panels are not all canted the same way --

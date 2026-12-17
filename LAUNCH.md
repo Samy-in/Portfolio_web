@@ -1,7 +1,7 @@
 # Launch checklist
 
 Everything the site still needs from you, and how to deploy it.
-Written 12 December 2026, last measured 13 December 2026.
+Written 12 December 2026, last measured 17 December 2026.
 
 Measured state of the build as it stands:
 
@@ -65,22 +65,19 @@ labelled "Asset slot" frame instead of a picture.
 Wanted: a screenshot of the thing running. Product UI, a dashboard, a
 terminal, an architecture diagram. Landscape, at least 1600px wide.
 
-### 2.2 The scrolled sequence (2 slots, currently stand-ins)
+### 2.2 The device frame
 
-`sequence.scenes` in `content/portfolio.ts` drives the pinned halftone
-sequence. Both entries currently point at your portrait, standing in for
-itself, so the cut between them reads as a glitch rather than a story.
+Built. `DeviceShowcase` composites the phone screen onto a photographed
+hand in `public/media/device-plate.jpg` using a plane-to-plane homography,
+and it sits in the "How I work" section where the step index drives it.
 
-Replace with genuinely different frames and append more — three to five
-scenes is the right length. Below two scenes the section renders nothing.
+It currently shows the project data from `content/portfolio.ts`, not
+screenshots, and that is deliberate: a rendered portfolio card is honest
+about being one, where an invented product UI would claim a screen that
+does not exist. Give it real screenshots (2.1) if you would rather it
+showed those.
 
-### 2.3 The device frame
-
-The reference film holds a phone in frame with live product UI composited
-into the screen. That component is not built, because it has nothing to put
-on the screen. Give me project screenshots (2.1) and it can be.
-
-### 2.4 Open Graph image
+### 2.3 Open Graph image
 
 `app/layout.tsx` currently uses the portrait for `openGraph.images`. That is
 1122x1402 — portrait orientation, which social cards crop badly.
@@ -139,14 +136,23 @@ with value `1` to the same environment variable list.
 Not bugs. Listed so nobody rediscovers them.
 
 - **The hero panels orbit; they do not drift.** `CardOrbit` is a ring of ten
-  slots turning about a tilted axis, not a set of placed cards. The rate and
-  the tilt were measured off the reference film rather than judged by eye:
-  two labelled panels tracked across t=18.0-21.0 both move right and down at
-  about 41px/s horizontally once scaled to a 1440px viewport, which a 340px
-  radius reproduces at a 42-second turn. Changing `RADIUS` without changing
-  `PERIOD` changes that speed, since the front-of-circle rate is their
-  product. Each project occupies two slots half a turn apart; because
-  backfaces are hidden, exactly one copy is ever visible.
+  slots turning about a tilted axis, not a set of placed cards. The rate was
+  measured off the reference film rather than judged by eye: its front-most
+  panel travels about 41px/s rightward once scaled to a 1440px viewport.
+  A 250px radius on a 40-second turn reproduces that, measured in a real
+  browser at 39.3 and 41.3px/s on the two widest panels.
+
+  Front-of-ring speed is radius over period, so changing `RADIUS` without
+  changing `PERIOD` changes the speed. The ratio alone is not enough: the
+  ring sits off the perspective origin, so its panels magnify less than a
+  centred ring and the period has to be measured, not computed.
+
+  The ring is centred at 80% down and shifted 20% right, which is not
+  decoration. Centred on the portrait its panels crossed the face and the
+  copy column; the reference never does either, so the band was moved until
+  measurement showed zero overlap with the face box across a full turn.
+  Each project occupies two slots half a turn apart; because backfaces are
+  hidden, exactly one copy is ever visible.
 
 - **Reduced motion shows half the ring, dimmer.** A still ring is a different
   composition from a turning one: the duplicate slots exist to keep the
