@@ -1,4 +1,6 @@
 import { stats, skills, awards, education, experience } from "@/content/portfolio";
+import { CountUp } from "@/components/motion/CountUp";
+import { Marquee } from "@/components/motion/Marquee";
 
 /**
  * The light act. Numbers, then the stack, then credentials. This is the
@@ -20,7 +22,7 @@ export function Proof() {
           {stats.map((stat) => (
             <li key={stat.label} data-reveal>
               <p className="u-heading text-(length:--text-h1) text-soot">
-                {stat.value}
+                <CountUp value={stat.value} />
               </p>
               <p className="mt-2 text-(length:--text-body) text-soot">
                 {stat.label}
@@ -29,6 +31,14 @@ export function Proof() {
             </li>
           ))}
         </ul>
+
+        {/* The stack, as one moving line. The grouped list below is still
+            the readable version; this is the overview you get without
+            reading anything, which is what the reference's name row does. */}
+        <Marquee
+          items={skills.flatMap((group) => group.items)}
+          className="border-b border-rule-light py-6"
+        />
 
         {/* Position */}
         <div className="mt-(--space-block) grid gap-(--space-block) lg:grid-cols-[6fr_5fr]">

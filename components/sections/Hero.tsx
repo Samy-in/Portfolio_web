@@ -43,6 +43,7 @@ export function Hero() {
                 its texture is ready, so a failed shader shows the photo. */}
             <HalftoneScene
               scenes={[person.portrait]}
+              exit
               className="absolute inset-0 h-full w-full"
             />
           </PortraitStage>

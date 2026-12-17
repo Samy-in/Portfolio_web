@@ -12,21 +12,31 @@
 @theme {
   /* --- Surfaces -------------------------------------------------------- */
   /* Warm near-black, sampled from the portrait's deepest shadow. */
-  --color-ink: #0c0806;
-  --color-ink-raised: #15100b;
-  --color-ink-sunk: #070504;
+  /* Lifted off black. The reference's dark frames sit at a median luma of
+     49.6 with a chroma of 4.16; at #0c0806 ours measured 30.2 and 1.80, so
+     the whole dark act read as a hole rather than as a graded shadow. */
+  --color-ink: #2b2420;
+  --color-ink-raised: #372f2a;
+  --color-ink-sunk: #1d1816;
   /* Warm off-white for the light act. */
-  --color-paper: #faf7f2;
-  --color-paper-raised: #f2ece2;
+  /* The reference's light frames are near-white and almost neutral: luma
+     199.5, chroma 1.19. Ours were 220.8 and 3.00, brighter and visibly
+     tinted, which made the light act shout over the dark one. */
+  --color-paper: #e5e4e2;
+  --color-paper-raised: #dbdad7;
 
   /* --- Ink ------------------------------------------------------------- */
   --color-bone: #f3efe8;
   --color-bone-muted: #a69c8d;
-  /* 5.21:1 on --color-ink. #6b6358 measured 3.37:1 and failed AA. */
-  --color-bone-faint: #8a8176;
+  /* 4.50:1 on --color-ink. Lifting the ink to match the reference's shadow
+     grade cost this pair 1.2 of contrast: #8a8176 measured 5.21:1 against
+     the old #0c0806 and 3.98:1 against the new one, which fails AA. */
+  --color-bone-faint: #948a7e;
   --color-soot: #0f0b08;
   --color-soot-muted: #6b6055;
-  --color-soot-faint: #a0988c;
+  /* 4.60:1 on --color-paper. At #a0988c it was 2.24:1 and failed AA at
+     every size, before and after the regrade. */
+  --color-soot-faint: #6a645c;
 
   /* --- Accent. One hue, from the key light. ---------------------------- */
   --color-ember: #edbe6e;
@@ -276,5 +286,22 @@ body {
   @keyframes chip-in {
     from { opacity: 1; }
     to { opacity: 1; }
+  }
+}
+
+/* Marquee. The track holds two identical copies, so -50% lands the second
+   copy exactly where the first began and the loop has no seam. */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[marquee_42s_linear_infinite\] {
+    animation: none;
   }
 }

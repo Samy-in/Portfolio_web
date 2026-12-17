@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { whenIdle } from "@/lib/idle";
 
 /**
  * Halftone scene dissolve.
@@ -157,11 +158,14 @@ export function HalftoneScene({
   className,
   /** "load" runs one dissolve in; "manual" hands control to onReady. */
   trigger = "load",
+  /** Dots the frame back out as it scrolls away, after the load pass. */
+  exit = false,
   onReady,
 }: {
   scenes: string[];
   className?: string;
   trigger?: "load" | "manual";
+  exit?: boolean;
   onReady?: (handle: HalftoneHandle) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -241,6 +245,7 @@ export function HalftoneScene({
 
     let raf = 0;
     let disposed = false;
+    let exitTween: { scrollTrigger?: { kill: () => void }; kill: () => void } | undefined;
     let images: HTMLImageElement[] = [];
     let dots = 1;
     let build = trigger === "load" ? 0 : 1;
@@ -296,6 +301,41 @@ export function HalftoneScene({
         if (disposed) return;
         draw();
       });
+    };
+
+    /* The reference does not simply scroll its portrait away: the figure
+       dots back out as it leaves, the same grid that built it running in
+       reverse. Scrubbed rather than timed, so it tracks the scroll and
+       reverses when the reader scrolls back up.
+
+       Attached only after the load pass has finished, or the two would
+       both be writing `dots` on the same frames. */
+    const attachExit = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      whenIdle()
+        .then(() => Promise.all([import("gsap"), import("gsap/ScrollTrigger")]))
+        .then(([{ gsap }, { ScrollTrigger }]) => {
+          if (disposed) return;
+          gsap.registerPlugin(ScrollTrigger);
+          const proxy = { v: 0 };
+          exitTween = gsap.to(proxy, {
+            v: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "center center",
+              end: "bottom top",
+              scrub: 0.5,
+            },
+            onUpdate: () => {
+              dots = proxy.v;
+              schedule();
+            },
+          });
+        })
+        .catch(() => {
+          /* No exit pass; the frame simply scrolls away. */
+        });
     };
 
     Promise.all(srcs.map(loadImage))
@@ -363,6 +403,7 @@ export function HalftoneScene({
 
           draw();
           if (t < 1) raf = requestAnimationFrame(tick);
+          else if (exit) attachExit();
         };
         raf = requestAnimationFrame(tick);
       })
@@ -378,6 +419,8 @@ export function HalftoneScene({
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      exitTween?.scrollTrigger?.kill();
+      exitTween?.kill();
       window.removeEventListener("resize", onResize);
       gl.deleteTexture(texA);
       gl.deleteTexture(texB);
@@ -386,7 +429,7 @@ export function HalftoneScene({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [key, trigger]);
+  }, [key, trigger, exit]);
 
   return (
     <canvas

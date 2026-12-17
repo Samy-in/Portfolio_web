@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { person, publicLinks } from "@/content/portfolio";
 import { Button } from "@/components/ui/Button";
+import { DeviceShowcase } from "@/components/motion/DeviceShowcase";
 
 /**
  * The closing invitation. Returns to the dark act and reuses the portrait at
@@ -21,7 +22,7 @@ export function Contact() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
       </div>
 
-      <div className="u-shell relative">
+      <div className="u-shell relative grid gap-(--space-block) lg:grid-cols-[6fr_5fr] lg:items-center">
         <div className="max-w-3xl">
           <p className="u-mono text-ember" data-reveal>
             {person.availability}
@@ -55,6 +56,13 @@ export function Contact() {
               </Button>
             ))}
           </div>
+        </div>
+
+        {/* The reference closes on the device still running, cycling its
+            screens on its own rather than waiting for a scroll. Uncontrolled,
+            so it advances on its own timer and pauses while it is read. */}
+        <div className="hidden lg:block">
+          <DeviceShowcase />
         </div>
       </div>
     </section>
